@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOLF MOBILES | Premium Smartphones</title>
+  <meta name="description" content="Discover the WOLF MOBILES premium smartphone experience.">
+  <link rel="icon" href="wolf-logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #08090b;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff12;
+      background: #08090beF;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero {
+      min-height: 690px;
+      padding: 90px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 65%, #292d32 0%, #101215 38%, #08090b 75%);
+    }
+
+    .eyebrow {
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 5px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 92px);
+      letter-spacing: -4px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .hero h1 span {
+      color: #92979e;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 430px;
+      margin: 22px auto 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 27px;
+      border: 1px solid #aaa;
+      color: white;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: white;
+      color: #08090b;
+    }
+
+    .phone-stage {
+      width: 210px;
+      height: 290px;
+      margin: 45px auto 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+
+    .phone {
+      width: 145px;
+      height: 265px;
+      border: 3px solid #777e87;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #555d66, #15191e 45%, #777e87);
+      box-shadow: 0 25px 65px #000, inset 0 0 12px #ffffff30;
+      transform: rotate(-9deg) rotateY(-12deg);
+      position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .phone:before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid #ffffff30;
+      border-radius: 21px;
+    }
+
+    .camera {
+      position: absolute;
+      top: 18px;
+      left: 17px;
+      width: 65px;
+      height: 65px;
+      border-radius: 17px;
+      background: #30353b;
+      border: 1px solid #9299a1;
+    }
+
+    .camera i {
+      display: block;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #75808b, #08090b 65%);
+      border: 2px solid #a4abb2;
+      position: absolute;
+    }
+
+    .camera i:nth-child(1) { top: 8px; left: 8px; }
+    .camera i:nth-child(2) { top: 8px; right: 8px; }
+    .camera i:nth-child(3) { bottom: 8px; left: 8px; }
+
+    .phone-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: #aab4c0;
+      filter: blur(95px);
+      opacity: .13;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-9deg) rotateY(-12deg); }
+      50% { transform: translateY(-13px) rotate(-6deg) rotateY(-7deg); }
+    }
+
+    section.content {
+      padding: 100px 8%;
+    }
+
+    .section-label {
+      color: #858b93;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .section-copy {
+      color: #92979e;
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    .collection {
+      background: #0d0f12;
+      border-top: 1px solid #ffffff12;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 28px;
+      border: 1px solid #ffffff18;
+      background: linear-gradient(145deg, #171a1f, #0c0e11);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #858b93;
+    }
+
+    .card-number {
+      color: #737a83;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin: 45px 0 12px;
+    }
+
+    .card p {
+      color: #92979e;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .coming {
+      display: inline-block;
+      margin-top: 16px;
+      color: #c1c5ca;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .about {
+      text-align: center;
+    }
+
+    .about .section-copy {
+      margin: auto;
+    }
+
+    footer {
+      padding: 35px 7%;
+      border-top: 1px solid #ffffff18;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #777e87;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 0 5%; height: 72px; }
+      .brand { font-size: 13px; letter-spacing: 2px; }
+      .brand img { width: 36px; height: 36px; }
+      nav { gap: 13px; }
+      nav a { font-size: 9px; letter-spacing: 1px; }
+      .hero { min-height: 650px; }
+      .cards { grid-template-columns: 1fr; }
+      section.content { padding: 75px 7%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="wolf-logo.png" alt="Wolf Mobiles logo">
+      WOLF MOBILES
+    </div>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow">THE ART OF SMARTPHONE</div>
+      <h1>BEYOND <span>ORDINARY.</span></h1>
+      <p>A new perspective on smartphones. Discover a premium experience built around smarter choices.</p>
+      <a class="button" href="#collection">EXPLORE COLLECTION</a>
+
+      <div class="phone-stage">
+        <div class="phone-glow"></div>
+        <div class="phone">
+          <div class="camera">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content collection" id="collection">
+      <div class="section-label">DISCOVER WOLF</div>
+      <h2 class="section-title">THE COLLECTION.</h2>
+      <p class="section-copy">Explore the world of smartphones. Our collection is being prepared.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-number">01 / APPLE</div>
+          <h3>New iPhones</h3>
+          <p>Discover our upcoming selection of new iPhones.</p>
+          <span class="coming">COMING SOON</span>
+        </div>
+        <div class="card">
+          <div class="card-number">02 / APPLE</div>
+          <h3>Pre-owned iPhones</h3>
+          <p>Explore our future range of carefully checked pre-owned phones.</p>
+          <span class="coming">COMING SOON</span>
+        </div>
+        <div class="card">
+          <div class="card-number">03 / ANDROID</div>
+          <h3>Android</h3>
+          <p>More smartphone choices will be joining the collection.</p>
+          <span class="coming">COMING SOON</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content about" id="about">
+      <div class="section-label">OUR IDENTITY</div>
+      <h2 class="section-title">SMARTER CHOICES.</h2>
+      <p class="section-copy">WOLF MOBILES is building a premium smartphone experience focused on style, value and customer trust. Our journey starts here.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 WOLF MOBILES</span>
+    <span>THE ART OF SMARTPHONE</span>
+  </footer>
+
+</body>
+</html>
